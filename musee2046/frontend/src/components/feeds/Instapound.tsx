@@ -1,14 +1,19 @@
 import MediaBlock from '../MediaBlock'
-import { PostList, fmt, type FeedProps } from './common'
+import { CommentThread, PostList, fmt, type FeedProps } from './common'
 
-export default function Instapound({ posts, onSeen }: FeedProps) {
+const ERA_ID = '2016'
+
+export default function Instapound({ posts, onSeen, year = 2016 }: FeedProps) {
   const stories = Array.from(new Map(posts.map((p) => [p.author.handle, p.author])).values())
   return (
     <div className="min-h-screen bg-[#fafafa] pb-32 text-[#262626]">
       <header className="border-b border-[#dbdbdb] bg-white">
         <div className="mx-auto flex max-w-[470px] items-center justify-between px-4 py-2.5">
-          <span className="text-2xl font-semibold italic" style={{ fontFamily: '"Brush Script MT", "Segoe Script", cursive' }}>
-            Instapound
+          <span className="flex items-center gap-2">
+            <span className="text-2xl font-semibold italic" style={{ fontFamily: '"Brush Script MT", "Segoe Script", cursive' }}>
+              Instapound
+            </span>
+            <span className="rounded bg-[#262626] px-2 py-0.5 text-xs font-bold text-white">{year}</span>
           </span>
           <span aria-hidden="true" className="flex gap-3 text-xl">
             ♡ ✈
@@ -61,7 +66,10 @@ export default function Instapound({ posts, onSeen }: FeedProps) {
                 <p className="px-3 pt-1 text-sm">
                   <b>{p.author.handle}</b> {p.content}
                 </p>
-                <p className="px-3 pt-1 text-sm text-[#8e8e8e]">Voir les {p.comments ?? 0} commentaires</p>
+                <CommentThread post={p} eraId={ERA_ID} variant="insta" />
+                <p className="px-3 pt-1 text-sm font-semibold text-[#8e8e8e]">
+                  {p.comments ?? 0} commentaires au total
+                </p>
                 <p className="px-3 pb-3 pt-1 text-[10px] uppercase text-[#8e8e8e]">il y a {p.timeLabel}</p>
               </article>
             )

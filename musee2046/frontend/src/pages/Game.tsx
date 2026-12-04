@@ -116,7 +116,10 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
   return (
     <div>
       <div className="sticky top-0 z-30 flex h-12 items-center justify-between gap-2 bg-black/90 px-3 text-sm text-white backdrop-blur">
-        <span className="truncate font-bold">{era.yearRange} · {era.appName}</span>
+        <span className="flex min-w-0 items-center gap-2 truncate font-bold">
+          <span className="shrink-0 rounded bg-amber-400 px-2 py-0.5 font-black tracking-wide text-black">{era.yearRange}</span>
+          <span className="truncate">{era.appName}</span>
+        </span>
         <span>Score <b>{score}</b></span>
         <span aria-label={`${lives} vies restantes`}>{'❤️'.repeat(lives)}{'🖤'.repeat(3 - lives)}</span>
         <span>Manche {round + 1}/{eras.length}</span>
@@ -124,7 +127,7 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
 
       <div role="status" aria-live="polite" className="sr-only">{message}</div>
 
-      <Feed key={event.id} posts={posts} onSeen={onSeen} />
+      <Feed key={event.id} posts={posts} onSeen={onSeen} year={Number(era.id)} />
 
       {phase === 'play' && (
         <button

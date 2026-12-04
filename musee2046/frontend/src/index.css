@@ -17,6 +17,12 @@ body { margin: 0; background: #0b0b12; color: #eee; font-family: system-ui, sans
 }
 .scan { background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 4px); }
 
+.media-bob { animation: mediaBob 6s ease-in-out infinite; }
+@keyframes mediaBob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.04); }
+}
+
 .holo-border {
   background: linear-gradient(rgba(14,10,36,.85), rgba(14,10,36,.85)) padding-box,
     linear-gradient(135deg, #7df9ff, #c084fc, #ff7eb6, #fde68a, #7df9ff) border-box;
