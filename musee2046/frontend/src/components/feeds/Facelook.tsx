@@ -1,9 +1,10 @@
 import MediaBlock from '../MediaBlock'
-import { PostList, type FeedProps } from './common'
+import { CommentThread, PostList, type FeedProps } from './common'
 
+const ERA_ID = '2006'
 const MENU = ['👤 Profil', '👥 Amis', '📷 Photos', '📅 Évènements', '✉️ Messages', '🎮 Applications']
 
-export default function Facelook({ posts, onSeen }: FeedProps) {
+export default function Facelook({ posts, onSeen, year = 2006 }: FeedProps) {
   return (
     <div className="min-h-screen bg-[#e9eaed] pb-32 text-[11px] text-[#333]" style={{ fontFamily: 'Tahoma, Verdana, sans-serif' }}>
       <div className="bg-[#3b5998] px-3 py-1.5">
@@ -28,9 +29,31 @@ export default function Facelook({ posts, onSeen }: FeedProps) {
               </li>
             ))}
           </ul>
+          <div className="mt-3 rounded-sm border border-[#ccc] bg-[#edeff4] p-2 text-[10px] leading-relaxed text-[#555]">
+            <b className="text-[#3b5998]">Statut :</b> c'est compliqué 😅
+            <br />
+            👉 Pokes (3) · Top' amis (12)
+            <br />
+            🎵 Le single qui tourne en boucle : « Crazy » de Gnarls Barkley
+          </div>
         </aside>
         <main className="min-w-0 flex-1">
-          <div className="mb-3 border-b border-[#ccc] pb-2 text-[13px] font-bold text-[#3b5998]">Fil d'actualité</div>
+          <div className="mb-3 flex items-center justify-between border-b border-[#ccc] pb-2">
+            <span className="text-[13px] font-bold text-[#3b5998]">Fil d'actualité</span>
+          </div>
+          <div className="mb-3 border border-[#ccc] bg-[#edeff4] p-2 text-[11px] text-[#555]">
+            <div className="flex items-center gap-2">
+              <span aria-hidden="true" className="text-base">🙂</span>
+              <span className="flex-1 rounded-sm border border-[#ccc] bg-white px-2 py-1 text-[#90949c]">
+                Qu'as-tu en tête ?
+              </span>
+              <span className="rounded-sm bg-[#3b5998] px-2 py-1 font-bold text-white">Partager</span>
+            </div>
+            <p className="mt-1.5">
+              <b className="text-[#3b5998]">Bienvenue sur facelook !</b> Retrouve tes amis du lycée,
+              pokes-les et n'oublie pas de signer leur skyblog.
+            </p>
+          </div>
           <PostList
             posts={posts}
             onSeen={onSeen}
@@ -50,6 +73,7 @@ export default function Facelook({ posts, onSeen }: FeedProps) {
                   <p className="mt-1 bg-[#edeff4] px-1.5 py-1 text-[#555]">
                     👍 {p.likes} personne{p.likes > 1 ? 's' : ''} aime{p.likes > 1 ? 'nt' : ''} ça · {p.comments ?? 0} commentaires
                   </p>
+                  <CommentThread post={p} eraId={ERA_ID} variant="wall" year={year} />
                 </div>
               </article>
             )}

@@ -1,7 +1,9 @@
 import MediaBlock from '../MediaBlock'
-import { PostList, fmt, type FeedProps } from './common'
+import { CommentThread, PostList, fmt, type FeedProps } from './common'
 
-export default function Instapound({ posts, onSeen }: FeedProps) {
+const ERA_ID = '2016'
+
+export default function Instapound({ posts, onSeen, year = 2016 }: FeedProps) {
   const stories = Array.from(new Map(posts.map((p) => [p.author.handle, p.author])).values())
   return (
     <div className="min-h-screen bg-[#fafafa] pb-32 text-[#262626]">
@@ -61,7 +63,10 @@ export default function Instapound({ posts, onSeen }: FeedProps) {
                 <p className="px-3 pt-1 text-sm">
                   <b>{p.author.handle}</b> {p.content}
                 </p>
-                <p className="px-3 pt-1 text-sm text-[#8e8e8e]">Voir les {p.comments ?? 0} commentaires</p>
+                <CommentThread post={p} eraId={ERA_ID} variant="insta" year={year} />
+                <p className="px-3 pt-1 text-sm font-semibold text-[#8e8e8e]">
+                  {p.comments ?? 0} commentaires au total
+                </p>
                 <p className="px-3 pb-3 pt-1 text-[10px] uppercase text-[#8e8e8e]">il y a {p.timeLabel}</p>
               </article>
             )
