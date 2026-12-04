@@ -1,0 +1,131 @@
+[
+  {
+    "id": "2026-custom-cc8c36",
+    "eraId": "2026",
+    "year": 2030,
+    "answer": "🧵 1/ Découverte majeure : on cultive des organes en labo pour les greffes. #BioTech 🚀\n2/ Bye bye listes d’attente, on crée sur demande. 🤯\n3/ Greffes « sur mesure » = moins de rejet. 💪 #ratio",
+    "decoys": [
+      "Première greffe de cœur imprimé en 3D (2030)",
+      "Début de la thérapie génique CRISPR pour les maladies cardiaques (2030)",
+      "Lancement du vaccin universel contre la grippe saisonnière (2030)"
+    ],
+    "posts": [
+      {
+        "id": "2026-custom-cc8c36-p1",
+        "type": "text",
+        "author": {
+          "name": "TechPulse",
+          "handle": "@TechPulse",
+          "avatarEmoji": "⚡"
+        },
+        "content": "2026 vibes, la biotech explose 🚀 #FutureTech",
+        "likes": 1992,
+        "comments": 60,
+        "timeLabel": "2h ago",
+        "clueLevel": 1
+      },
+      {
+        "id": "2026-custom-cc8c36-p2",
+        "type": "text",
+        "author": {
+          "name": "EcoBio",
+          "handle": "@EcoBio",
+          "avatarEmoji": "🌱"
+        },
+        "content": "On parle de nouvelles méthodes pour réparer le corps sans attendre. 🤔 #BioInnovation",
+        "likes": 1188,
+        "comments": 15,
+        "timeLabel": "4h ago",
+        "clueLevel": 1
+      },
+      {
+        "id": "2026-custom-cc8c36-p3",
+        "type": "text",
+        "author": {
+          "name": "Dr. Nova",
+          "handle": "@DrNova",
+          "avatarEmoji": "🧬"
+        },
+        "content": "Des labos testent des procédés pour créer des pièces de rechange bio‑imprimées. 🔬 #MedTech",
+        "likes": 647,
+        "comments": 20,
+        "timeLabel": "1d ago",
+        "clueLevel": 2
+      },
+      {
+        "id": "2026-custom-cc8c36-p4",
+        "type": "text",
+        "author": {
+          "name": "HealthRadar",
+          "handle": "@HealthRadar",
+          "avatarEmoji": "📡"
+        },
+        "content": "Si on pouvait remplacer des parties défaillantes sans donneur, imaginez l’impact! 😲 #HealthRevolution",
+        "likes": 595,
+        "comments": 6,
+        "timeLabel": "1d ago",
+        "clueLevel": 2
+      },
+      {
+        "id": "2026-custom-cc8c36-p5",
+        "type": "photo",
+        "author": {
+          "name": "SciDaily",
+          "handle": "@SciDaily",
+          "avatarEmoji": "🧪"
+        },
+        "content": "🧵 Thread: En 2030, les chercheurs ont enfin cultivé des organes complets en labo pour les greffes. 🌱 #Breakthrough",
+        "likes": 1450,
+        "comments": 6,
+        "timeLabel": "3d ago",
+        "clueLevel": 3,
+        "media": {
+          "emoji": "🧪",
+          "gradient": "linear-gradient(135deg,#667eea,#764ba2)",
+          "alt": "Image d'un organe en culture"
+        }
+      },
+      {
+        "id": "2026-custom-cc8c36-p6",
+        "type": "photo",
+        "author": {
+          "name": "MedUpdate",
+          "handle": "@MedUpdate",
+          "avatarEmoji": "🔬"
+        },
+        "content": "🔔 Publication majeure: première greffe réussie avec un organe cultivé en laboratoire! 🎉",
+        "likes": 2363,
+        "comments": 33,
+        "timeLabel": "4d ago",
+        "clueLevel": 3,
+        "media": {
+          "emoji": "📄",
+          "gradient": "linear-gradient(135deg,#fa709a,#fee140)",
+          "alt": "Couverture du papier de recherche"
+        }
+      },
+      {
+        "id": "2026-custom-cc8c36-p7",
+        "type": "text",
+        "author": {
+          "name": "BioBuzz",
+          "handle": "@BioBuzz",
+          "avatarEmoji": "⚗️"
+        },
+        "content": "💥 Cette avancée réduit les listes d’attente à zéro. Le futur des transplantations est là. #OrganeLab",
+        "likes": 896,
+        "comments": 55,
+        "timeLabel": "5d ago",
+        "clueLevel": 3
+      }
+    ],
+    "exhibit": {
+      "title": "Découverte de la culture d'organes en laboratoire pour les greffes",
+      "year": 2030,
+      "room": "Salle du Vivant",
+      "description": "En 2030, des équipes de chercheurs ont mis au point une technique permettant de faire pousser des organes complets en laboratoire. Cette percée ouvre la porte à des greffes sans besoin de donneur, transformant la médecine transplantatoire. Les listes d’attente ont ainsi commencé à diminuer rapidement.",
+      "descriptionFacile": "En 2030, les scientifiques ont appris à faire pousser des organes dans des labos. Maintenant, on peut greffer sans attendre un donneur.",
+      "impact": "Cette découverte a drastiquement réduit le nombre de patients en attente de greffe."
+    }
+  }
+]
