@@ -17,9 +17,10 @@ export default function Home() {
         Musée 2046
       </motion.h1>
       <p className="max-w-lg text-lg leading-relaxed text-white/80">
-        Tu es un voyageur temporel. Mais tes souvenirs du futur s'effacent peu à peu. Pour les sauver,
-        traverse cinq époques de 2006 à 2046, lis les fils d'actualité de chaque monde et retrouve la
-        grande avancée de l'humanité que chacun cache. Chaque réussite devient une pièce de ton musée.
+        Tu es un voyageur temporel. Mais tes souvenirs du futur s'effacent peu à peu. À chaque manche,
+        une année au hasard entre 2006 et 2046 t'est révélée dans les dates des posts : lis le fil
+        d'actualité de ce monde et devine la grande avancée de l'humanité que tout le monde y raconte.
+        Trois vies, ensuite la mémoire s'efface. Chaque réussite devient une pièce de ton musée.
       </p>
       <div className="flex flex-wrap justify-center gap-3">
         <Link to="/jeu" className="rounded-full bg-amber-400 px-8 py-4 text-lg font-black text-black hover:bg-amber-300">

@@ -57,8 +57,9 @@ export function PostList({
 export type CommentVariant = 'wall' | 'insta' | 'thread' | 'holo' | 'memory'
 
 /** Era-styled comment thread under a post. Comments are generated deterministically per post. */
-export function CommentThread({ post, eraId, variant }: { post: Post; eraId: string; variant: CommentVariant }) {
+export function CommentThread({ post, eraId, variant, year }: { post: Post; eraId: string; variant: CommentVariant; year?: number }) {
   const comments = useMemo(() => getComments(post, eraId), [post, eraId])
+  const when = (t: string) => (year ? `${t} · ${year}` : t)
 
   if (variant === 'wall') {
     return (
@@ -66,7 +67,7 @@ export function CommentThread({ post, eraId, variant }: { post: Post; eraId: str
         {comments.map((c, i) => (
           <p key={i} className="py-0.5 text-[11px] leading-snug">
             <b className="text-[#3b5998]">{c.author.name}</b> {c.text}
-            <span className="text-[#90949c]"> · {c.timeLabel}</span>
+            <span className="text-[#90949c]"> · {when(c.timeLabel)}</span>
           </p>
         ))}
       </div>
@@ -79,7 +80,7 @@ export function CommentThread({ post, eraId, variant }: { post: Post; eraId: str
         {comments.map((c, i) => (
           <p key={i}>
             <b>{c.author.handle}</b> {c.text}
-            <span className="pl-1 align-middle text-xs text-[#8e8e8e]">{c.timeLabel}</span>
+            <span className="pl-1 align-middle text-xs text-[#8e8e8e]">{when(c.timeLabel)}</span>
           </p>
         ))}
       </div>
@@ -92,7 +93,7 @@ export function CommentThread({ post, eraId, variant }: { post: Post; eraId: str
         {comments.map((c, i) => (
           <div key={i} className="text-[13px]">
             <span className="font-bold text-[#e7e9ea]">{c.author.name}</span>{' '}
-            <span className="text-[#71767b]">@{c.author.handle} · {c.timeLabel}</span>
+            <span className="text-[#71767b]">@{c.author.handle} · {when(c.timeLabel)}</span>
             <p className="whitespace-pre-wrap text-[#e7e9ea]">{c.text}</p>
             <p className="mt-0.5 text-xs text-[#71767b]">💬 {c.likes}</p>
           </div>
@@ -109,7 +110,7 @@ export function CommentThread({ post, eraId, variant }: { post: Post; eraId: str
             <span aria-hidden="true">{c.author.avatarEmoji}</span>
             <p>
               <b className="text-cyan-200">{c.author.name}</b> {c.text}
-              <span className="text-white/40"> · {c.timeLabel}</span>
+              <span className="text-white/40"> · {when(c.timeLabel)}</span>
             </p>
           </div>
         ))}
@@ -121,7 +122,7 @@ export function CommentThread({ post, eraId, variant }: { post: Post; eraId: str
     <div className="mt-3 space-y-1.5 border-l-2 border-[#e9b872]/60 pl-3">
       {comments.map((c, i) => (
         <p key={i} className="text-[15px] italic leading-relaxed text-[#6b5d45]">
-          « {c.text} » <span className="text-xs not-italic text-[#8a7a62]">— {c.author.name}, {c.timeLabel}</span>
+          « {c.text} » <span className="text-xs not-italic text-[#8a7a62]">— {c.author.name}, {when(c.timeLabel)}</span>
         </p>
       ))}
     </div>

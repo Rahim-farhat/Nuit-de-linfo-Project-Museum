@@ -13,9 +13,6 @@ export default function HoloFeed({ posts, onSeen, year = 2036 }: FeedProps) {
         <span className="bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-200 bg-clip-text text-2xl font-extrabold text-transparent">
           HoloFeed
         </span>
-        <span className="text-3xl font-extrabold tracking-[0.3em] text-cyan-200 drop-shadow-[0_0_14px_rgba(125,249,255,0.8)]">
-          {year}
-        </span>
         <span className="text-xs text-cyan-200/80">✦ synchro stable</span>
       </header>
       <PostList
@@ -43,7 +40,7 @@ export default function HoloFeed({ posts, onSeen, year = 2036 }: FeedProps) {
               <span>🧠 {fmt(p.likes)} neuro-likes</span>
               <span>💫 {p.comments ?? 0} échos</span>
             </div>
-            <CommentThread post={p} eraId={ERA_ID} variant="holo" />
+            <CommentThread post={p} eraId={ERA_ID} variant="holo" year={year} />
           </article>
         )}
       />

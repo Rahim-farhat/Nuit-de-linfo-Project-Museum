@@ -38,11 +38,10 @@ export default function Facelook({ posts, onSeen, year = 2006 }: FeedProps) {
           </div>
         </aside>
         <main className="min-w-0 flex-1">
-          <div className="mb-1 flex items-center justify-between border-b border-[#ccc] pb-2">
+          <div className="mb-3 flex items-center justify-between border-b border-[#ccc] pb-2">
             <span className="text-[13px] font-bold text-[#3b5998]">Fil d'actualité</span>
-            <span className="rounded-sm bg-[#3b5998] px-2 py-0.5 text-[11px] font-bold text-white">{year}</span>
           </div>
-          <div className="mb-3 mt-2 border border-[#ccc] bg-[#edeff4] p-2 text-[11px] text-[#555]">
+          <div className="mb-3 border border-[#ccc] bg-[#edeff4] p-2 text-[11px] text-[#555]">
             <div className="flex items-center gap-2">
               <span aria-hidden="true" className="text-base">🙂</span>
               <span className="flex-1 rounded-sm border border-[#ccc] bg-white px-2 py-1 text-[#90949c]">
@@ -51,7 +50,7 @@ export default function Facelook({ posts, onSeen, year = 2006 }: FeedProps) {
               <span className="rounded-sm bg-[#3b5998] px-2 py-1 font-bold text-white">Partager</span>
             </div>
             <p className="mt-1.5">
-              <b className="text-[#3b5998]">Bienvenue sur facelook en {year} !</b> Retrouve tes amis du lycée,
+              <b className="text-[#3b5998]">Bienvenue sur facelook !</b> Retrouve tes amis du lycée,
               pokes-les et n'oublie pas de signer leur skyblog.
             </p>
           </div>
@@ -74,7 +73,7 @@ export default function Facelook({ posts, onSeen, year = 2006 }: FeedProps) {
                   <p className="mt-1 bg-[#edeff4] px-1.5 py-1 text-[#555]">
                     👍 {p.likes} personne{p.likes > 1 ? 's' : ''} aime{p.likes > 1 ? 'nt' : ''} ça · {p.comments ?? 0} commentaires
                   </p>
-                  <CommentThread post={p} eraId={ERA_ID} variant="wall" />
+                  <CommentThread post={p} eraId={ERA_ID} variant="wall" year={year} />
                 </div>
               </article>
             )}

@@ -8,10 +8,7 @@ export default function MindShare({ posts, onSeen, year = 2046 }: FeedProps) {
     <div className="min-h-screen bg-[#f6efe2] pb-32 text-[#3d3326]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
       <header className="mx-auto max-w-xl px-6 pb-2 pt-8 text-center">
         <h1 className="text-3xl tracking-wide">MindShare</h1>
-        <p className="mt-1 text-sm italic text-[#8a7a62]">souvenirs partagés · {year}</p>
-        <p className="mt-2 inline-block rounded-full border border-[#d9c9a3] bg-[#fffaf0] px-4 py-1 text-xs tracking-[0.25em] text-[#8a7a62]">
-          ANNÉE {year}
-        </p>
+        <p className="mt-1 text-sm italic text-[#8a7a62]">souvenirs partagés</p>
       </header>
       <PostList
         posts={posts}
@@ -36,7 +33,7 @@ export default function MindShare({ posts, onSeen, year = 2046 }: FeedProps) {
                   <div className="h-full rounded-full bg-gradient-to-r from-[#e9b872] to-[#d98c6a]" style={{ width: `${res}%` }} />
                 </div>
               </div>
-              <CommentThread post={p} eraId={ERA_ID} variant="memory" />
+              <CommentThread post={p} eraId={ERA_ID} variant="memory" year={year} />
             </article>
           )
         }}

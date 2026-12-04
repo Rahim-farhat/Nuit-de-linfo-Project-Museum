@@ -42,10 +42,6 @@ export default function ZFeed({ posts, onSeen, year = 2026 }: FeedProps) {
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2 border-b border-[#2f3336] bg-gradient-to-r from-[#1d9bf0]/15 to-transparent px-4 py-2 text-sm">
-            <span className="rounded-full bg-[#1d9bf0] px-2.5 py-0.5 font-black text-white">{year}</span>
-            <span className="text-[#e7e9ea]">Fil capté en direct depuis <b>{year}</b> — le futur est là, et il est bizarre.</span>
-          </div>
           <PostList
             posts={posts}
             onSeen={onSeen}
@@ -68,7 +64,7 @@ export default function ZFeed({ posts, onSeen, year = 2026 }: FeedProps) {
                     <span>♡ {fmt(p.likes)}</span>
                     <span>📊 {fmt(p.likes * 18)}</span>
                   </div>
-                  <CommentThread post={p} eraId={ERA_ID} variant="thread" />
+                  <CommentThread post={p} eraId={ERA_ID} variant="thread" year={year} />
                 </div>
               </article>
             )}

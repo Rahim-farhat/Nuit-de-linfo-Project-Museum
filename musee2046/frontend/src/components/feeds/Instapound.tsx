@@ -9,11 +9,8 @@ export default function Instapound({ posts, onSeen, year = 2016 }: FeedProps) {
     <div className="min-h-screen bg-[#fafafa] pb-32 text-[#262626]">
       <header className="border-b border-[#dbdbdb] bg-white">
         <div className="mx-auto flex max-w-[470px] items-center justify-between px-4 py-2.5">
-          <span className="flex items-center gap-2">
-            <span className="text-2xl font-semibold italic" style={{ fontFamily: '"Brush Script MT", "Segoe Script", cursive' }}>
-              Instapound
-            </span>
-            <span className="rounded bg-[#262626] px-2 py-0.5 text-xs font-bold text-white">{year}</span>
+          <span className="text-2xl font-semibold italic" style={{ fontFamily: '"Brush Script MT", "Segoe Script", cursive' }}>
+            Instapound
           </span>
           <span aria-hidden="true" className="flex gap-3 text-xl">
             ♡ ✈
@@ -66,7 +63,7 @@ export default function Instapound({ posts, onSeen, year = 2016 }: FeedProps) {
                 <p className="px-3 pt-1 text-sm">
                   <b>{p.author.handle}</b> {p.content}
                 </p>
-                <CommentThread post={p} eraId={ERA_ID} variant="insta" />
+                <CommentThread post={p} eraId={ERA_ID} variant="insta" year={year} />
                 <p className="px-3 pt-1 text-sm font-semibold text-[#8e8e8e]">
                   {p.comments ?? 0} commentaires au total
                 </p>
