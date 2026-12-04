@@ -1,0 +1,36 @@
+import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import { getBestScore } from '../lib/storage'
+
+export default function Home() {
+  const best = getBestScore()
+  return (
+    <main
+      className="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center"
+      style={{ background: 'radial-gradient(circle at 50% 20%,#3b1f7a 0,#0b0b12 60%)' }}
+    >
+      <motion.h1
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-200 bg-clip-text text-6xl font-black text-transparent sm:text-7xl"
+      >
+        Musée 2046
+      </motion.h1>
+      <p className="max-w-lg text-lg leading-relaxed text-white/80">
+        Tu es un voyageur temporel. Mais tes souvenirs du futur s'effacent peu à peu. Pour les sauver,
+        traverse cinq époques de 2006 à 2046, lis les fils d'actualité de chaque monde et retrouve la
+        grande avancée de l'humanité que chacun cache. Chaque réussite devient une pièce de ton musée.
+      </p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link to="/jeu" className="rounded-full bg-amber-400 px-8 py-4 text-lg font-black text-black hover:bg-amber-300">
+          Commencer le voyage
+        </Link>
+        <Link to="/musee" className="rounded-full border-2 border-white/50 px-8 py-4 text-lg font-bold hover:bg-white/10">
+          Mon musée
+        </Link>
+      </div>
+      {best > 0 && <p className="text-sm text-white/60">Meilleur score : {best}</p>}
+      <Link to="/curateur" className="text-xs text-white/40 underline">Espace curateur</Link>
+    </main>
+  )
+}

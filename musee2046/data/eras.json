@@ -1,0 +1,32 @@
+[
+  {
+    "id": "2006",
+    "appName": "Facelook",
+    "yearRange": "2006",
+    "isFuture": false
+  },
+  {
+    "id": "2016",
+    "appName": "Instapound",
+    "yearRange": "2016",
+    "isFuture": false
+  },
+  {
+    "id": "2026",
+    "appName": "Z (ex-Twitteur)",
+    "yearRange": "2026",
+    "isFuture": true
+  },
+  {
+    "id": "2036",
+    "appName": "HoloFeed",
+    "yearRange": "2036",
+    "isFuture": true
+  },
+  {
+    "id": "2046",
+    "appName": "MindShare",
+    "yearRange": "2046",
+    "isFuture": true
+  }
+]

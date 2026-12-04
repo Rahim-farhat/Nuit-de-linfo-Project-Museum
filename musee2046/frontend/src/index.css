@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: #0b0b12; color: #eee; font-family: system-ui, sans-serif; }
+
+:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+
+.glitch { animation: glitch 0.3s steps(2) infinite; text-shadow: 2px 0 #f0f, -2px 0 #0ff; }
+@keyframes glitch {
+  0% { transform: translate(0, 0) skewX(0); }
+  25% { transform: translate(-4px, 2px) skewX(6deg); }
+  50% { transform: translate(3px, -2px) skewX(-4deg); }
+  75% { transform: translate(-2px, 1px) skewX(2deg); }
+  100% { transform: translate(0, 0); }
+}
+.scan { background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 4px); }
+
+.holo-border {
+  background: linear-gradient(rgba(14,10,36,.85), rgba(14,10,36,.85)) padding-box,
+    linear-gradient(135deg, #7df9ff, #c084fc, #ff7eb6, #fde68a, #7df9ff) border-box;
+  border: 1.5px solid transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .glitch { animation: none; }
+}
