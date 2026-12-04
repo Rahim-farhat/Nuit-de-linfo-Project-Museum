@@ -1,7 +1,9 @@
 import MediaBlock from '../MediaBlock'
-import { PostList, fmt, type FeedProps } from './common'
+import { CommentThread, PostList, fmt, type FeedProps } from './common'
 
-export default function HoloFeed({ posts, onSeen }: FeedProps) {
+const ERA_ID = '2036'
+
+export default function HoloFeed({ posts, onSeen, year = 2036 }: FeedProps) {
   return (
     <div
       className="min-h-screen pb-32 text-white"
@@ -38,6 +40,7 @@ export default function HoloFeed({ posts, onSeen }: FeedProps) {
               <span>🧠 {fmt(p.likes)} neuro-likes</span>
               <span>💫 {p.comments ?? 0} échos</span>
             </div>
+            <CommentThread post={p} eraId={ERA_ID} variant="holo" year={year} />
           </article>
         )}
       />

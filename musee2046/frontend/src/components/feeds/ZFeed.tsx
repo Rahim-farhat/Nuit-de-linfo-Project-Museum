@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import MediaBlock from '../MediaBlock'
-import { PostList, fmt, type FeedProps } from './common'
+import { CommentThread, PostList, fmt, type FeedProps } from './common'
 
+const ERA_ID = '2026'
 const NAV = ['🏠 Accueil', '🔍 Explorer', '🔔 Notifications', '✉️ Messages', '👤 Profil']
 const TRENDS = ['#MondeDeDemain', 'Traduction en direct', 'Algues', 'Énergie propre', '#PourVous']
 
@@ -11,7 +12,7 @@ const Verified = () => (
   </span>
 )
 
-export default function ZFeed({ posts, onSeen }: FeedProps) {
+export default function ZFeed({ posts, onSeen, year = 2026 }: FeedProps) {
   const [tab, setTab] = useState<'pour' | 'abo'>('pour')
   return (
     <div className="min-h-screen bg-black pb-32 text-[#e7e9ea]">
@@ -63,6 +64,7 @@ export default function ZFeed({ posts, onSeen }: FeedProps) {
                     <span>♡ {fmt(p.likes)}</span>
                     <span>📊 {fmt(p.likes * 18)}</span>
                   </div>
+                  <CommentThread post={p} eraId={ERA_ID} variant="thread" year={year} />
                 </div>
               </article>
             )}

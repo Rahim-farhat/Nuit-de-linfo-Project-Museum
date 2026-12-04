@@ -1,7 +1,9 @@
 import MediaBlock from '../MediaBlock'
-import { PostList, type FeedProps } from './common'
+import { CommentThread, PostList, type FeedProps } from './common'
 
-export default function MindShare({ posts, onSeen }: FeedProps) {
+const ERA_ID = '2046'
+
+export default function MindShare({ posts, onSeen, year = 2046 }: FeedProps) {
   return (
     <div className="min-h-screen bg-[#f6efe2] pb-32 text-[#3d3326]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
       <header className="mx-auto max-w-xl px-6 pb-2 pt-8 text-center">
@@ -31,6 +33,7 @@ export default function MindShare({ posts, onSeen }: FeedProps) {
                   <div className="h-full rounded-full bg-gradient-to-r from-[#e9b872] to-[#d98c6a]" style={{ width: `${res}%` }} />
                 </div>
               </div>
+              <CommentThread post={p} eraId={ERA_ID} variant="memory" year={year} />
             </article>
           )
         }}

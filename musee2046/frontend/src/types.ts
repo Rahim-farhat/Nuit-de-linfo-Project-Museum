@@ -17,6 +17,13 @@ export interface Media {
   alt: string
 }
 
+export interface Comment {
+  author: Author
+  text: string
+  likes: number
+  timeLabel: string
+}
+
 export interface Post {
   id: string
   type: 'text' | 'photo'

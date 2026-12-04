@@ -9,9 +9,9 @@ import ZFeed from '../components/feeds/ZFeed'
 import HoloFeed from '../components/feeds/HoloFeed'
 import MindShare from '../components/feeds/MindShare'
 import type { FeedProps } from '../components/feeds/common'
-import { getChoices, getEras, getSortedPosts, pickRandomEvent } from '../services/content'
+import { getChoices, getEras, getEvents, getSortedPosts, shuffle } from '../services/content'
 import { saveBestScore, unlock } from '../lib/storage'
-import type { GameEvent } from '../types'
+import type { Era, GameEvent } from '../types'
 
 const FEEDS: Record<string, (p: FeedProps) => React.ReactElement> = {
   '2006': Facelook,
@@ -29,8 +29,9 @@ export default function Game() {
   return <Run key={run} eras={eras} onRestart={() => setRun((r) => r + 1)} />
 }
 
-function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart: () => void }) {
-  const events = useMemo<GameEvent[]>(() => eras.map((e) => pickRandomEvent(e.id)), [eras])
+function Run({ eras, onRestart }: { eras: Era[]; onRestart: () => void }) {
+  const events = useMemo<GameEvent[]>(() => shuffle(getEvents()), [])
+  const erasById = useMemo(() => new Map(eras.map((e) => [e.id, e])), [eras])
   const [round, setRound] = useState(0)
   const [score, setScore] = useState(0)
   const [lives, setLives] = useState(3)
@@ -43,11 +44,14 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
   const [message, setMessage] = useState('')
   const [best, setBest] = useState(0)
 
-  const era = eras[round]
   const event = events[round]
-  const posts = useMemo(() => getSortedPosts(event), [event])
+  const era = erasById.get(event.eraId)!
+  const posts = useMemo(
+    () => getSortedPosts(event).map((p) => ({ ...p, timeLabel: `${p.timeLabel} · ${event.year}` })),
+    [event],
+  )
   const choices = useMemo(() => getChoices(event), [event])
-  const Feed = FEEDS[era.id]
+  const Feed = FEEDS[event.eraId]
   const onSeen = useCallback((n: number) => setSeen((s) => Math.max(s, n)), [])
   const over = lives <= 0
 
@@ -70,7 +74,6 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
       const left = lives - 1
       setLives(left)
       setEliminated((el) => [...el, choice])
-      setMessage(`Mauvaise réponse. Il te reste ${left} vie${left > 1 ? 's' : ''}.`)
       if (left <= 0) {
         setGuessOpen(false)
         finish(score)
@@ -79,7 +82,7 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
   }
 
   const next = () => {
-    if (round >= eras.length - 1) {
+    if (round >= events.length - 1) {
       finish(score)
     } else {
       setPhase('jump')
@@ -101,10 +104,10 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
         <p className="max-w-md text-white/70">
           {over
             ? 'Tes souvenirs du futur se sont dissipés. Mais ceux que tu as sauvés sont au musée.'
-            : 'Tu as traversé 40 ans de futur. Les souvenirs sauvés sont conservés au musée.'}
+            : 'Tu as exploré toutes les années du futur. Les souvenirs sauvés sont conservés au musée.'}
         </p>
         <div className="text-6xl font-black text-amber-300" aria-live="polite">{score} pts</div>
-        <p>Souvenirs sauvés : <b>{found}/{eras.length}</b> · Meilleur score : <b>{best}</b></p>
+        <p>Souvenirs sauvés : <b>{found}/{events.length}</b> · Meilleur score : <b>{best}</b></p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link to="/musee" className="rounded-full bg-white px-6 py-3 font-bold text-black">Mon musée</Link>
           <button onClick={onRestart} className="rounded-full border border-white/40 px-6 py-3 font-bold">Rejouer</button>
@@ -116,15 +119,15 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
   return (
     <div>
       <div className="sticky top-0 z-30 flex h-12 items-center justify-between gap-2 bg-black/90 px-3 text-sm text-white backdrop-blur">
-        <span className="truncate font-bold">{era.yearRange} · {era.appName}</span>
+        <span className="truncate font-bold">{era.appName}</span>
         <span>Score <b>{score}</b></span>
         <span aria-label={`${lives} vies restantes`}>{'❤️'.repeat(lives)}{'🖤'.repeat(3 - lives)}</span>
-        <span>Manche {round + 1}/{eras.length}</span>
+        <span>Manche {round + 1}/{events.length}</span>
       </div>
 
       <div role="status" aria-live="polite" className="sr-only">{message}</div>
 
-      <Feed key={event.id} posts={posts} onSeen={onSeen} />
+      <Feed key={event.id} posts={posts} onSeen={onSeen} year={event.year} />
 
       {phase === 'play' && (
         <button
@@ -135,16 +138,13 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
         </button>
       )}
 
-      {phase === 'play' && eliminated.length > 0 && !guessOpen && (
-        <div className="fixed bottom-24 left-1/2 z-40 -translate-x-1/2 rounded-full bg-red-600 px-4 py-1 text-sm font-bold text-white">
-          Raté ! Continue de scroller…
-        </div>
-      )}
-
       {guessOpen && (
         <Modal label="Quel événement ?" onClose={() => setGuessOpen(false)} className="bg-white text-black">
           <h2 className="mb-1 text-xl font-black">Quel événement ?</h2>
-          <p className="mb-3 text-sm text-gray-600">Tu as vu {seen} post{seen > 1 ? 's' : ''}. Échap pour revenir au fil.</p>
+          <p className="mb-3 text-sm text-gray-600">
+            L'année t'est donnée dans les dates des posts. Tu as vu {seen} post{seen > 1 ? 's' : ''}.
+            Choisis la bonne réponse — Échap pour revenir au fil.
+          </p>
           <div className="flex flex-col gap-2">
             {choices.map((c) => {
               const out = eliminated.includes(c)
@@ -160,6 +160,11 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
               )
             })}
           </div>
+          {eliminated.length > 0 && lives > 0 && (
+            <p className="mt-2 text-sm text-red-600">
+              Raté ! Il te reste {lives} vie{lives > 1 ? 's' : ''}.
+            </p>
+          )}
         </Modal>
       )}
 
@@ -173,12 +178,12 @@ function Run({ eras, onRestart }: { eras: ReturnType<typeof getEras>; onRestart:
             <p className="mt-2 text-sm leading-relaxed">{event.exhibit.description}</p>
           </div>
           <button onClick={next} className="mt-4 w-full rounded-full bg-[#3d3326] py-3 font-bold text-white">
-            {round >= eras.length - 1 ? 'Terminer le voyage →' : 'Saut temporel →'}
+            {round >= events.length - 1 ? 'Terminer le voyage →' : 'Saut temporel →'}
           </button>
         </Modal>
       )}
 
-      {phase === 'jump' && <TimeJump from={Number(era.id)} to={Number(eras[round + 1].id)} onDone={afterJump} />}
+      {phase === 'jump' && <TimeJump from={event.year} to={events[round + 1].year} onDone={afterJump} />}
     </div>
   )
 }
