@@ -1,4 +1,5 @@
 import MediaBlock from '../MediaBlock'
+import { EraAds } from './Ads'
 import { CommentThread, PostList, type FeedProps } from './common'
 
 const ERA_ID = '2006'
@@ -20,7 +21,7 @@ export default function Facelook({ posts, onSeen, year = 2006 }: FeedProps) {
           </span>
         </div>
       </div>
-      <div className="mx-auto flex max-w-[780px] gap-3 bg-white px-3 py-3 shadow">
+      <div className="mx-auto flex max-w-[1080px] items-start gap-3 bg-white px-3 py-3 shadow">
         <aside className="hidden w-36 shrink-0 sm:block">
           <ul className="space-y-1">
             {MENU.map((m) => (
@@ -35,6 +36,9 @@ export default function Facelook({ posts, onSeen, year = 2006 }: FeedProps) {
             👉 Pokes (3) · Top' amis (12)
             <br />
             🎵 Le single qui tourne en boucle : « Crazy » de Gnarls Barkley
+          </div>
+          <div className="mt-3">
+            <EraAds eraId={ERA_ID} side="left" />
           </div>
         </aside>
         <main className="min-w-0 flex-1">
@@ -79,6 +83,9 @@ export default function Facelook({ posts, onSeen, year = 2006 }: FeedProps) {
             )}
           />
         </main>
+        <aside className="hidden w-48 shrink-0 lg:block">
+          <EraAds eraId={ERA_ID} side="right" />
+        </aside>
       </div>
     </div>
   )

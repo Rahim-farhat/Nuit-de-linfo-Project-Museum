@@ -1,4 +1,5 @@
 import MediaBlock from '../MediaBlock'
+import { EraAds } from './Ads'
 import { CommentThread, PostList, type FeedProps } from './common'
 
 const ERA_ID = '2046'
@@ -10,10 +11,14 @@ export default function MindShare({ posts, onSeen, year = 2046 }: FeedProps) {
         <h1 className="text-3xl tracking-wide">MindShare</h1>
         <p className="mt-1 text-sm italic text-[#8a7a62]">souvenirs partagés</p>
       </header>
-      <PostList
-        posts={posts}
-        onSeen={onSeen}
-        className="mx-auto max-w-xl space-y-6 px-5 pt-4"
+      <div className="mx-auto flex max-w-[1240px] items-start justify-center gap-6 px-3">
+        <aside className="sticky top-16 hidden w-60 shrink-0 space-y-4 py-3 xl:block">
+          <EraAds eraId={ERA_ID} side="left" />
+        </aside>
+        <PostList
+          posts={posts}
+          onSeen={onSeen}
+          className="w-full max-w-xl space-y-6 px-5 pt-4"
         render={(p, i) => {
           const res = Math.min(100, 20 + Math.round(p.likes / 5))
           return (
@@ -37,7 +42,11 @@ export default function MindShare({ posts, onSeen, year = 2046 }: FeedProps) {
             </article>
           )
         }}
-      />
+        />
+        <aside className="sticky top-16 hidden w-60 shrink-0 space-y-4 py-3 xl:block">
+          <EraAds eraId={ERA_ID} side="right" />
+        </aside>
+      </div>
     </div>
   )
 }

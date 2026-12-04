@@ -1,4 +1,5 @@
 import MediaBlock from '../MediaBlock'
+import { EraAds } from './Ads'
 import { CommentThread, PostList, fmt, type FeedProps } from './common'
 
 const ERA_ID = '2016'
@@ -17,8 +18,12 @@ export default function Instapound({ posts, onSeen, year = 2016 }: FeedProps) {
           </span>
         </div>
       </header>
-      <div className="mx-auto max-w-[470px]">
-        <div className="flex gap-3 overflow-x-auto border-b border-[#dbdbdb] bg-white px-3 py-3" aria-label="Stories">
+      <div className="mx-auto flex max-w-[1240px] items-start justify-center gap-6 px-3">
+        <aside className="sticky top-16 hidden w-60 shrink-0 space-y-4 py-3 xl:block">
+          <EraAds eraId={ERA_ID} side="left" />
+        </aside>
+        <div className="w-full max-w-[470px]">
+          <div className="flex gap-3 overflow-x-auto border-b border-[#dbdbdb] bg-white px-3 py-3" aria-label="Stories">
           {stories.map((a) => (
             <div key={a.handle} className="flex w-16 shrink-0 flex-col items-center gap-1">
               <div className="rounded-full p-[2px]" style={{ background: 'linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)' }}>
@@ -72,6 +77,10 @@ export default function Instapound({ posts, onSeen, year = 2016 }: FeedProps) {
             )
           }}
         />
+        </div>
+        <aside className="sticky top-16 hidden w-60 shrink-0 space-y-4 py-3 xl:block">
+          <EraAds eraId={ERA_ID} side="right" />
+        </aside>
       </div>
     </div>
   )

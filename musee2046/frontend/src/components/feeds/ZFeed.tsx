@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import MediaBlock from '../MediaBlock'
+import { EraAds } from './Ads'
 import { CommentThread, PostList, fmt, type FeedProps } from './common'
 
 const ERA_ID = '2026'
@@ -25,6 +26,9 @@ export default function ZFeed({ posts, onSeen, year = 2026 }: FeedProps) {
             </div>
           ))}
           <div className="mt-3 rounded-full bg-[#1d9bf0] py-3 text-center font-bold text-white">Poster</div>
+          <div className="mt-4">
+            <EraAds eraId={ERA_ID} side="left" />
+          </div>
         </nav>
         <main className="w-full max-w-[600px] border-x border-[#2f3336]">
           <div className="sticky top-12 z-10 flex border-b border-[#2f3336] bg-black/90 backdrop-blur" role="tablist">
@@ -70,7 +74,7 @@ export default function ZFeed({ posts, onSeen, year = 2026 }: FeedProps) {
             )}
           />
         </main>
-        <aside className="sticky top-12 hidden h-fit w-72 shrink-0 p-3 lg:block">
+        <aside className="sticky top-12 hidden h-fit w-72 shrink-0 space-y-3 p-3 lg:block">
           <div className="rounded-2xl bg-[#16181c] p-4">
             <h2 className="mb-2 text-xl font-bold">Tendances pour vous</h2>
             {TRENDS.map((t, i) => (
@@ -80,6 +84,7 @@ export default function ZFeed({ posts, onSeen, year = 2026 }: FeedProps) {
               </div>
             ))}
           </div>
+          <EraAds eraId={ERA_ID} side="right" />
         </aside>
       </div>
     </div>
