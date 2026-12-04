@@ -1,0 +1,20 @@
+# docker compose up --build   ->   http://localhost:8080
+# Put GROQ_API_KEY in docagent/.env (never committed)
+services:
+  front:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - docagent
+  docagent:
+    build:
+      context: .
+      dockerfile: docagent/Dockerfile
+    env_file:
+      - path: docagent/.env
+        required: false
+    volumes:
+      - ./data:/app/data   # custom-events.json (human-validated events only)

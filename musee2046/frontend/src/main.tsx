@@ -6,7 +6,7 @@ import './index.css'
 import Home from './pages/Home'
 import Game from './pages/Game'
 import Museum from './pages/Museum'
-import Curateur from './pages/Curateur'
+import CuratorPage from './features/docagent/CuratorPage'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -16,7 +16,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="/" element={<Home />} />
           <Route path="/jeu" element={<Game />} />
           <Route path="/musee" element={<Museum />} />
-          <Route path="/curateur" element={<Curateur />} />
+          <Route path="/curateur" element={<CuratorPage />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </BrowserRouter>

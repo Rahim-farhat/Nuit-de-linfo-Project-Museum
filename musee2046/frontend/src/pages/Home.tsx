@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { getBestScore } from '../lib/storage'
+import CuratorLink from '../features/docagent/CuratorLink'
 
 export default function Home() {
   const best = getBestScore()
@@ -30,7 +31,7 @@ export default function Home() {
         </Link>
       </div>
       {best > 0 && <p className="text-sm text-white/60">Meilleur score : {best}</p>}
-      <Link to="/curateur" className="text-xs text-white/40 underline">Espace curateur</Link>
+      <CuratorLink />
     </main>
   )
 }
