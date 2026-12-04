@@ -1,4 +1,5 @@
 import MediaBlock from '../MediaBlock'
+import { EraAds } from './Ads'
 import { CommentThread, PostList, fmt, type FeedProps } from './common'
 
 const ERA_ID = '2036'
@@ -15,10 +16,14 @@ export default function HoloFeed({ posts, onSeen, year = 2036 }: FeedProps) {
         </span>
         <span className="text-xs text-cyan-200/80">✦ synchro stable</span>
       </header>
-      <PostList
-        posts={posts}
-        onSeen={onSeen}
-        className="mx-auto max-w-xl space-y-5 px-4"
+      <div className="mx-auto flex max-w-[1240px] items-start justify-center gap-6 px-3">
+        <aside className="sticky top-16 hidden w-60 shrink-0 space-y-4 py-3 xl:block">
+          <EraAds eraId={ERA_ID} side="left" />
+        </aside>
+        <PostList
+          posts={posts}
+          onSeen={onSeen}
+          className="w-full max-w-xl space-y-5 px-4"
         render={(p, i) => (
           <article
             className="holo-border rounded-3xl p-4 shadow-[0_0_40px_rgba(125,249,255,0.12)] backdrop-blur-xl"
@@ -43,7 +48,11 @@ export default function HoloFeed({ posts, onSeen, year = 2036 }: FeedProps) {
             <CommentThread post={p} eraId={ERA_ID} variant="holo" year={year} />
           </article>
         )}
-      />
+        />
+        <aside className="sticky top-16 hidden w-60 shrink-0 space-y-4 py-3 xl:block">
+          <EraAds eraId={ERA_ID} side="right" />
+        </aside>
+      </div>
     </div>
   )
 }
