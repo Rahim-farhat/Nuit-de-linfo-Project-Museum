@@ -5,6 +5,7 @@ Only a human-validated event (not the source document) can be written to data/cu
 """
 import io
 import json
+import os
 from typing import Any
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -19,7 +20,9 @@ AI_LABEL = "Généré par IA"
 app = FastAPI(title="DocAgent")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    # Extra origins (e.g. the deployed front) via CORS_ORIGINS="https://a.vercel.app,https://b.com"
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"]
+    + [o.strip().rstrip("/") for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -1,11 +1,11 @@
 import type { Issue } from '../../types/docagent'
+import { Icon } from './ui'
 
-const STYLE = {
-  error: 'bg-red-100 text-red-800 border-red-300',
-  warning: 'bg-amber-100 text-amber-900 border-amber-300',
-  info: 'bg-sky-100 text-sky-800 border-sky-300',
+const META = {
+  error: { label: 'Erreur', dot: 'bg-red-600', text: 'text-red-700' },
+  warning: { label: 'Attention', dot: 'bg-amber-500', text: 'text-amber-700' },
+  info: { label: 'Info', dot: 'bg-stone-400', text: 'text-stone-500' },
 }
-const LABEL = { error: 'Erreur', warning: 'Attention', info: 'Info' }
 
 interface Props {
   issues: Issue[]
@@ -14,26 +14,44 @@ interface Props {
 }
 
 export default function IssuesList({ issues, busyId, onApply }: Props) {
-  if (!issues.length) return <p className="text-sm text-green-800">✓ Aucun problème détecté.</p>
+  if (!issues.length)
+    return (
+      <p className="flex items-center gap-2 text-sm text-stone-700">
+        <Icon name="check" className="h-4 w-4 text-emerald-700" /> Aucun problème détecté.
+      </p>
+    )
+  const count = (s: Issue['severity']) => issues.filter((i) => i.severity === s).length
   return (
-    <ul className="space-y-2">
-      {issues.map((i) => (
-        <li key={i.id} className={`rounded border p-3 text-sm ${STYLE[i.severity]}`}>
-          <span className="mr-2 rounded bg-white/70 px-1.5 py-0.5 text-xs font-bold uppercase">{LABEL[i.severity]}</span>
-          {i.message}
-          {i.path && (
-            <div className="mt-2">
-              <button
-                onClick={() => onApply(i)}
-                disabled={busyId === i.id}
-                className="rounded border border-current bg-white/80 px-2 py-1 text-xs font-semibold disabled:opacity-50"
-              >
-                {i.suggestion ? 'Appliquer la suggestion' : busyId === i.id ? 'Recherche…' : 'Proposer une correction'}
-              </button>
+    <div>
+      <p className="mb-3 flex flex-wrap gap-4 text-xs text-stone-500">
+        {(['error', 'warning', 'info'] as const).map((s) => (
+          <span key={s} className="flex items-center gap-1.5">
+            <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${META[s].dot}`} />
+            <span className="font-mono text-stone-800">{count(s)}</span> {META[s].label.toLowerCase()}
+          </span>
+        ))}
+      </p>
+      <ul className="divide-y divide-stone-200 border-y border-stone-200">
+        {issues.map((i) => (
+          <li key={i.id} className="flex gap-3 py-3.5">
+            <span aria-hidden="true" className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${META[i.severity].dot}`} />
+            <div className="min-w-0 flex-1">
+              <p className={`text-[11px] font-semibold uppercase tracking-wider ${META[i.severity].text}`}>{META[i.severity].label}</p>
+              <p className="mt-0.5 text-sm leading-relaxed text-stone-800">{i.message}</p>
+              {i.path && (
+                <button
+                  onClick={() => onApply(i)}
+                  disabled={busyId === i.id}
+                  className="mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-stone-900 underline-offset-4 hover:underline disabled:opacity-50"
+                >
+                  {i.suggestion ? 'Appliquer la suggestion' : busyId === i.id ? 'Recherche d’une correction…' : 'Proposer une correction'}
+                  <Icon name="arrow" className="h-3.5 w-3.5" />
+                </button>
+              )}
             </div>
-          )}
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

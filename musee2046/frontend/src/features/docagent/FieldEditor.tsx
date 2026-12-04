@@ -1,5 +1,6 @@
 import { wordDiff } from './diff'
 import type { Pending } from '../../types/docagent'
+import { AiTag, btnGhost, btnPrimary, input } from './ui'
 
 interface Props {
   label: string
@@ -13,14 +14,14 @@ interface Props {
 
 export function DiffView({ before, after }: { before: string; after: string }) {
   return (
-    <p className="rounded border border-slate-300 bg-white p-2 text-sm leading-relaxed" aria-label="Différences : suppressions barrées en rouge, ajouts en vert">
+    <p className="rounded-md bg-white px-3 py-2 text-sm leading-relaxed text-stone-800 ring-1 ring-stone-200" aria-label="Différences : suppressions barrées, ajouts surlignés">
       {wordDiff(before, after).map((d, i) =>
         d.type === 'same' ? (
           <span key={i}>{d.text}</span>
         ) : d.type === 'add' ? (
-          <ins key={i} className="bg-green-100 text-green-900 no-underline">{d.text}</ins>
+          <ins key={i} className="rounded-sm bg-emerald-100/80 text-emerald-900 no-underline">{d.text}</ins>
         ) : (
-          <del key={i} className="bg-red-100 text-red-800">{d.text}</del>
+          <del key={i} className="rounded-sm bg-red-50 text-red-700/80">{d.text}</del>
         ),
       )}
     </p>
@@ -42,25 +43,20 @@ export default function FieldEditor({ label, path, committed, pending, setPendin
     setPending(next)
   }
   return (
-    <div className="mb-3">
-      <label htmlFor={id} className="mb-1 block text-sm font-semibold">
-        {label}
-        {p?.by === 'ia' && <span className="ml-2 rounded bg-violet-100 px-1.5 py-0.5 text-xs font-normal text-violet-800">Généré par IA</span>}
-      </label>
-      <textarea
-        id={id}
-        rows={rows}
-        value={p ? p.value : committed}
-        onChange={(e) => change(e.target.value)}
-        className="w-full rounded border border-slate-300 bg-white p-2 text-sm"
-      />
+    <div className="mb-4">
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium text-stone-700">{label}</label>
+      <textarea id={id} rows={rows} value={p ? p.value : committed} onChange={(e) => change(e.target.value)} className={`${input} resize-y`} />
       {p && (
-        <div className="mt-1 space-y-1" role="group" aria-label={`Modification en attente : ${label}`}>
-          {p.note && <p className="text-xs text-slate-500">{p.note}</p>}
+        <div className="mt-2 rounded-lg border border-[#e8dfcc] bg-[#fbf8f1] p-3" role="group" aria-label={`Modification en attente : ${label}`}>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium text-stone-600">Modification proposée {p.by === 'ia' ? 'par l’assistant' : 'par vous'}</p>
+            {p.by === 'ia' && <AiTag />}
+          </div>
+          {p.note && <p className="mb-2 text-xs text-stone-500">{p.note}</p>}
           <DiffView before={committed} after={p.value} />
-          <div className="flex gap-2">
-            <button onClick={() => onAccept(path)} className="rounded bg-green-700 px-3 py-1 text-sm font-semibold text-white">Accepter</button>
-            <button onClick={refuse} className="rounded border border-slate-400 px-3 py-1 text-sm">Refuser</button>
+          <div className="mt-2.5 flex gap-2">
+            <button onClick={() => onAccept(path)} className={`${btnPrimary} px-3 py-1.5 text-xs`}>Accepter</button>
+            <button onClick={refuse} className={`${btnGhost} text-xs`}>Refuser</button>
           </div>
         </div>
       )}

@@ -4,6 +4,7 @@ import type { Exhibit } from '../../types'
 import type { Summary } from '../../types/docagent'
 import { chat, editText, summarize } from './api'
 import { DiffView } from './FieldEditor'
+import { Icon } from './ui'
 import { clearOverrides, saveOverride, withOverrides, type ExhibitField } from './overrides'
 
 interface Proposal {
@@ -106,51 +107,51 @@ export default function DocAgentButton({ exhibit }: { exhibit: Exhibit }) {
 
   return (
     <>
-      <button ref={trigger} onClick={() => setOpen(true)} className="rounded-full border-2 border-violet-700 bg-white px-4 py-2 text-sm font-bold text-violet-800 hover:bg-violet-50">
-        ✨ DocAgent
+      <button ref={trigger} onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-800 hover:border-stone-400 hover:bg-stone-50">
+        <Icon name="pen" className="h-4 w-4" /> Assistant DocAgent
       </button>
       {open && (
         <div
           ref={panel}
           role="dialog"
           aria-label="DocAgent : assistant de rédaction"
-          className="fixed inset-y-0 right-0 z-[70] flex w-full max-w-md flex-col overflow-y-auto bg-white p-4 text-left text-slate-900 shadow-2xl"
+          className="fixed inset-y-0 right-0 z-[70] flex w-full max-w-md flex-col overflow-y-auto border-l border-stone-200 bg-[#f7f6f2] p-5 text-left text-stone-900 shadow-2xl"
           style={{ fontFamily: 'system-ui, sans-serif' }}
         >
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-lg font-black">DocAgent</h2>
+            <h2 className="text-xl text-stone-900" style={{ fontFamily: '"Iowan Old Style", "Palatino Linotype", Georgia, serif' }}>Assistant DocAgent</h2>
             <button onClick={() => { setOpen(false); trigger.current?.focus() }} aria-label="Fermer DocAgent" className="rounded border px-2 py-1 text-sm">Fermer</button>
           </div>
-          <p className="mb-3 text-xs text-slate-600">Sur : <b>{cur.title}</b></p>
+          <p className="mb-3 text-xs text-stone-600">Sur : <b>{cur.title}</b></p>
 
           <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Actions rapides">
             {ACTIONS.map((a) => (
-              <button key={a.id} disabled={busy} onClick={() => action(a.id)} className="rounded-full bg-violet-700 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-40">
+              <button key={a.id} disabled={busy} onClick={() => action(a.id)} className="rounded-full border border-stone-300 px-3 py-1.5 text-sm text-stone-800 transition hover:border-stone-500 disabled:opacity-40">
                 {a.label}
               </button>
             ))}
           </div>
 
           <div role="status" aria-live="polite">
-            {busy && <p className="mb-2 text-sm italic text-slate-500">DocAgent travaille…</p>}
-            {reply && <p className="mb-2 rounded bg-violet-50 p-2 text-sm">{reply} <span className="block text-[11px] text-violet-700">Généré par IA</span></p>}
+            {busy && <p className="mb-2 text-sm italic text-stone-500">DocAgent travaille…</p>}
+            {reply && <p className="mb-3 border-l-2 border-[#a07b3f] pl-3 text-sm text-stone-800">{reply} <span className="mt-1 block text-[10px] uppercase tracking-wider text-stone-400">Généré par IA</span></p>}
           </div>
           {error && <p role="alert" className="mb-2 rounded bg-red-100 p-2 text-sm text-red-800">{error}</p>}
 
           {proposals.map((p) => (
-            <div key={p.field + p.after} className="mb-3 rounded border border-slate-300 p-2" role="group" aria-label={`Proposition : ${LABELS[p.field]}`}>
-              <p className="mb-1 text-sm font-semibold">{LABELS[p.field]} <span className="ml-1 rounded bg-violet-100 px-1.5 py-0.5 text-xs font-normal text-violet-800">Généré par IA</span></p>
+            <div key={p.field + p.after} className="mb-3 rounded border border-stone-300 p-2" role="group" aria-label={`Proposition : ${LABELS[p.field]}`}>
+              <p className="mb-1 text-sm font-semibold">{LABELS[p.field]} <span className="ml-1 rounded-full border border-stone-300 px-2 py-0.5 text-[10px] font-normal uppercase tracking-wider text-stone-500">Généré par IA</span></p>
               <DiffView before={p.before} after={p.after} />
               <div className="mt-2 flex gap-2">
-                <button onClick={() => accept(p)} className="rounded bg-green-700 px-3 py-1 text-sm font-semibold text-white">Accepter</button>
-                <button onClick={() => setProposals((l) => l.filter((x) => x !== p))} className="rounded border border-slate-400 px-3 py-1 text-sm">Refuser</button>
+                <button onClick={() => accept(p)} className="rounded bg-stone-900 px-3 py-1 text-sm font-semibold text-white">Accepter</button>
+                <button onClick={() => setProposals((l) => l.filter((x) => x !== p))} className="rounded border border-stone-400 px-3 py-1 text-sm">Refuser</button>
               </div>
             </div>
           ))}
 
           {info && (
-            <div className="mb-3 rounded border border-slate-300 p-2 text-sm">
-              <p className="font-bold">{info.title} <span className="rounded bg-violet-100 px-1.5 py-0.5 text-xs font-normal text-violet-800">Généré par IA</span></p>
+            <div className="mb-3 rounded border border-stone-300 p-2 text-sm">
+              <p className="font-bold">{info.title} <span className="rounded-full border border-stone-300 px-2 py-0.5 text-[10px] font-normal uppercase tracking-wider text-stone-500">Généré par IA</span></p>
               <p className="my-1">{info.summary}</p>
               {[...info.key_points, ...info.points_of_attention].length > 0 && (
                 <ul className="list-disc pl-5">{[...info.key_points, ...info.points_of_attention].map((k) => <li key={k}>{k}</li>)}</ul>
@@ -161,15 +162,15 @@ export default function DocAgentButton({ exhibit }: { exhibit: Exhibit }) {
           <details className="mb-3 text-sm">
             <summary className="cursor-pointer font-semibold">Version actuelle de la fiche</summary>
             {FIELDS.map((f) => <p key={f} className="mt-1"><b>{LABELS[f]} :</b> {cur[f]}</p>)}
-            <button onClick={() => { clearOverrides(exhibit); tick((n) => n + 1) }} className="mt-2 rounded border border-slate-400 px-2 py-1 text-xs">Revenir à l'original</button>
+            <button onClick={() => { clearOverrides(exhibit); tick((n) => n + 1) }} className="mt-2 rounded border border-stone-400 px-2 py-1 text-xs">Revenir à l'original</button>
           </details>
 
           <form onSubmit={send} className="mt-auto flex gap-2 pt-2">
             <label htmlFor="da-chat" className="sr-only">Votre demande à DocAgent</label>
-            <input id="da-chat" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ex. : simplifie l'impact" className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-1.5 text-sm" />
-            <button disabled={busy} className="rounded bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-40">Envoyer</button>
+            <input id="da-chat" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ex. : simplifie l'impact" className="min-w-0 flex-1 rounded border border-stone-300 px-2 py-1.5 text-sm" />
+            <button disabled={busy} className="rounded bg-stone-900 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-40">Envoyer</button>
           </form>
-          <p className="mt-2 text-[11px] text-slate-500">Généré par IA, validé par un humain. Rien n'est enregistré sans votre accord.</p>
+          <p className="mt-2 text-[11px] text-stone-500">Généré par IA, validé par un humain. Rien n'est enregistré sans votre accord.</p>
         </div>
       )}
     </>

@@ -130,13 +130,13 @@ def researcher(analysis: dict, year: int, era_id: str) -> tuple[dict, dict]:
 
 
 # ----------------------------------------------------------------- writer
-WRITER_SYS = """Tu es l'agent RÉDACTEUR de DocAgent pour le jeu « Musée 2046 » (un faux fil de réseau social par époque ; le joueur devine l'événement). Ton positif, utilisateurs fictifs, aucune politique.
+WRITER_SYS = """Tu es l'agent RÉDACTEUR de DocAgent pour le jeu « Scrollons l'Histoire » (un faux fil de réseau social par époque ; le joueur devine l'événement). Ton positif, utilisateurs fictifs, aucune politique.
 Génère un événement complet. Schéma JSON :
 {"answer": str, "decoys": [3 chaînes plausibles, même domaine et même période, fausses],
  "posts": [6 à 8 objets {"authorName": str, "handle": str, "avatarEmoji": str, "content": str, "mediaEmoji": str|null, "mediaAlt": str|null, "clueLevel": 1|2|3, "timeLabel": str}],
  "exhibit": {"title": str, "room": str, "description": str (2-3 phrases), "descriptionFacile": str (phrases très courtes, mots simples), "impact": str (1 phrase)}}
 Règles : indices du plus vague (niveau 1) au quasi explicite (niveau 3), au moins 2 posts par niveau ; les posts de niveau 1 et 2 NE NOMMENT JAMAIS l'événement ni ses mots-clés ;
-style imposé par l'époque ; n'invente pas de faits contredisant le document source. L'année de l'événement est fournie, ne la change pas."""
+style imposé par l'époque ; "handle" sans « @ » ; "timeLabel" en français (« il y a 2 h », « hier ») ; tout le texte en français ; n'invente pas de faits contredisant le document source. L'année de l'événement est fournie, ne la change pas."""
 
 
 def _norm_post(p: dict, i: int, eid: str, era_id: str) -> dict:
@@ -151,7 +151,7 @@ def _norm_post(p: dict, i: int, eid: str, era_id: str) -> dict:
     post = {
         "id": f"{eid}-p{i + 1}",
         "type": "photo" if media else "text",
-        "author": {"name": p.get("authorName") or "Utilisateur", "handle": p.get("handle") or f"user{i}", "avatarEmoji": p.get("avatarEmoji") or "🙂"},
+        "author": {"name": p.get("authorName") or "Utilisateur", "handle": (p.get("handle") or f"user{i}").lstrip("@"), "avatarEmoji": p.get("avatarEmoji") or "🙂"},
         "content": p.get("content", ""),
         "likes": random.Random(h).randint(5, 3000),
         "comments": random.Random(h + 1).randint(1, 60),

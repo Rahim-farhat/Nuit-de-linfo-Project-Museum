@@ -13,9 +13,9 @@ export default function Home() {
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-200 bg-clip-text text-6xl font-black text-transparent sm:text-7xl"
+        className="bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-200 bg-clip-text text-5xl font-black leading-tight text-transparent sm:text-7xl"
       >
-        Musée 2046
+        Scrollons l'Histoire
       </motion.h1>
       <p className="max-w-lg text-lg leading-relaxed text-white/80">
         Tu es un voyageur temporel. Mais tes souvenirs du futur s'effacent peu à peu. À chaque manche,

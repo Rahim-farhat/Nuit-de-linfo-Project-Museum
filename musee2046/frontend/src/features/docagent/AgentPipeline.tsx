@@ -1,4 +1,6 @@
+import type React from 'react'
 import type { Issue, Trace } from '../../types/docagent'
+import { AiTag, BRASS, Icon, SERIF } from './ui'
 
 export type AgentId = 'analyst' | 'researcher' | 'writer' | 'checker' | 'fix'
 export interface StepState {
@@ -8,70 +10,110 @@ export interface StepState {
 }
 export type Steps = Record<AgentId, StepState>
 
-export const AGENTS: { id: AgentId; label: string; icon: string; role: string }[] = [
-  { id: 'analyst', label: 'Analyste', icon: '🔎', role: "Extrait l'événement, l'année et les faits" },
-  { id: 'researcher', label: 'Chercheur', icon: '📚', role: 'Cherche doublons et conflits dans le jeu' },
-  { id: 'writer', label: 'Rédacteur', icon: '✍️', role: 'Écrit les posts, leurres et la fiche musée' },
-  { id: 'checker', label: 'Vérificateur', icon: '🛡️', role: 'Contrôle dates, cohérence, anachronismes' },
-  { id: 'fix', label: 'Correction', icon: '🔧', role: 'Corrige les problèmes réparables' },
+export const AGENTS: { id: AgentId; label: string; task: string; role: string }[] = [
+  { id: 'analyst', label: 'Analyste', task: 'Analyse', role: "Extrait l'événement, l'année, la salle et les faits." },
+  { id: 'researcher', label: 'Chercheur', task: 'Recherche', role: 'Compare avec les souvenirs déjà exposés au musée.' },
+  { id: 'writer', label: 'Rédacteur', task: 'Rédaction', role: 'Écrit les posts, les leurres et la fiche du musée.' },
+  { id: 'checker', label: 'Vérificateur', task: 'Vérification', role: 'Contrôle les dates, la cohérence et les anachronismes.' },
+  { id: 'fix', label: 'Correcteur', task: 'Correction', role: "Répare ce qui peut l'être, puis fait revérifier." },
 ]
 export const emptySteps = (): Steps => ({
   analyst: { status: 'wait' }, researcher: { status: 'wait' }, writer: { status: 'wait' }, checker: { status: 'wait' }, fix: { status: 'wait' },
 })
 
-const SEV: Record<string, string> = { error: 'text-red-700', warning: 'text-amber-700', info: 'text-sky-700' }
+const STATUS_TEXT = { done: 'terminé', start: 'en cours', error: 'erreur', skipped: 'ignoré', wait: 'en attente' }
+const DOT: Record<string, string> = { error: 'bg-red-600', warning: 'bg-amber-500', info: 'bg-stone-400' }
+
+function Node({ status, n }: { status: StepState['status']; n: number }) {
+  if (status === 'done') return <span className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-900 text-white"><Icon name="check" /></span>
+  if (status === 'error') return <span className="flex h-8 w-8 items-center justify-center rounded-full border border-red-600 bg-white text-red-600"><Icon name="alert" /></span>
+  if (status === 'skipped') return <span className="flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-stone-300 bg-white text-stone-400"><Icon name="dash" /></span>
+  if (status === 'start')
+    return (
+      <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white font-mono text-xs" style={{ color: BRASS }}>
+        <svg viewBox="0 0 32 32" className="absolute inset-0 h-8 w-8 animate-spin" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="none" stroke="#e7e5e4" strokeWidth="1.5" />
+          <circle cx="16" cy="16" r="15" fill="none" stroke={BRASS} strokeWidth="1.5" strokeDasharray="24 100" strokeLinecap="round" />
+        </svg>
+        {n}
+      </span>
+    )
+  return <span className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-300 bg-white font-mono text-xs text-stone-400">{n}</span>
+}
+
+function Row({ k, children }: { k: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[110px_1fr] gap-3 py-1.5">
+      <dt className="text-stone-500">{k}</dt>
+      <dd className="text-stone-800">{children}</dd>
+    </div>
+  )
+}
 
 function Detail({ id, s }: { id: AgentId; s: StepState }) {
   const r = s.result
-  if (s.status === 'wait') return <p className="text-slate-500">En attente de l'agent précédent…</p>
-  if (s.status === 'start') return <p className="animate-pulse text-violet-700">Cet agent travaille en ce moment…</p>
+  if (s.status === 'wait') return <p className="text-stone-500">En attente de l'étape précédente.</p>
+  if (s.status === 'start') return <p className="text-stone-600">Travail en cours…</p>
   if (!r) return null
-  if (s.status === 'error') return <p className="text-red-700">⚠ {r.message}</p>
+  if (s.status === 'error') return <p className="text-red-700">{r.message}</p>
   if (id === 'analyst') {
     const a = r.analysis
     return (
-      <dl className="space-y-1">
-        <div><b>Événement :</b> {a.answer || a.title}</div>
-        <div><b>Année retenue :</b> {r.year}{a.year && a.year !== r.year ? ` (l'analyse proposait ${a.year}, hors de l'époque)` : ''}</div>
-        <div><b>Salle :</b> {a.room}</div>
-        {a.summary && <div><b>Résumé :</b> {a.summary}</div>}
-        {a.facts?.length > 0 && <div><b>Faits :</b><ul className="list-disc pl-5">{a.facts.map((f: string) => <li key={f}>{f}</li>)}</ul></div>}
-        {a.keywords?.length > 0 && <div className="flex flex-wrap gap-1">{a.keywords.map((k: string) => <span key={k} className="rounded bg-slate-200 px-1.5 text-xs">{k}</span>)}</div>}
+      <dl className="divide-y divide-stone-200/70">
+        <Row k="Événement">{a.answer || a.title}</Row>
+        <Row k="Année retenue">
+          <span className="font-mono">{r.year}</span>
+          {a.year && a.year !== r.year && <span className="text-stone-500"> (le texte suggérait {a.year}, hors de l'époque)</span>}
+        </Row>
+        <Row k="Salle">{a.room}</Row>
+        {a.summary && <Row k="Résumé">{a.summary}</Row>}
+        {a.facts?.length > 0 && <Row k="Faits"><ul className="space-y-1">{a.facts.map((f: string) => <li key={f}>{f}</li>)}</ul></Row>}
+        {a.keywords?.length > 0 && (
+          <Row k="Mots-clés">
+            <span className="flex flex-wrap gap-1.5">{a.keywords.map((k: string) => <span key={k} className="rounded border border-stone-200 bg-white px-1.5 py-0.5 text-xs">{k}</span>)}</span>
+          </Row>
+        )}
       </dl>
     )
   }
   if (id === 'researcher') {
+    if (!r.duplicates.length && !r.same_year.length) return <p className="text-stone-700">Aucun doublon ni conflit de chronologie dans les collections.</p>
     return (
-      <div className="space-y-1">
-        {r.duplicates.length === 0 && r.same_year.length === 0 && <p>✓ Aucun doublon ni conflit de chronologie.</p>}
-        {r.duplicates.map((d: any) => <p key={d.id}>⚠ Doublon possible : « {d.answer} » ({d.year}), similarité {Math.round(d.score * 100)} %</p>)}
-        {r.same_year.map((d: any) => <p key={d.id}>ℹ Même année et même époque : « {d.answer} »</p>)}
-      </div>
+      <ul className="space-y-1.5">
+        {r.duplicates.map((d: any) => <li key={d.id}>Proche de « {d.answer} » ({d.year}) <span className="font-mono text-xs text-stone-500">{Math.round(d.score * 100)} %</span></li>)}
+        {r.same_year.map((d: any) => <li key={d.id} className="text-stone-600">Même année et même époque que « {d.answer} ».</li>)}
+      </ul>
     )
   }
   if (id === 'writer') {
     const e = r.event
     return (
-      <div className="space-y-1">
-        <div><b>Réponse :</b> {e.answer}</div>
-        <div><b>Leurres :</b> {e.decoys.join(' · ')}</div>
-        <div><b>Posts :</b> {e.posts.length} (indices {e.posts.map((p: any) => p.clueLevel).join(', ')})</div>
-        <div><b>Fiche :</b> {e.exhibit.title}, {e.exhibit.room}</div>
-      </div>
+      <dl className="divide-y divide-stone-200/70">
+        <Row k="Réponse">{e.answer}</Row>
+        <Row k="Leurres">{e.decoys.join(' · ')}</Row>
+        <Row k="Posts"><span className="font-mono">{e.posts.length}</span> <span className="text-stone-500">· indices {e.posts.map((p: any) => p.clueLevel).join(' ')}</span></Row>
+        <Row k="Fiche">{e.exhibit.title}, {e.exhibit.room}</Row>
+      </dl>
     )
   }
   if (id === 'checker') {
     const list: Issue[] = r.issues
-    return list.length ? (
-      <ul className="space-y-1">{list.map((i) => <li key={i.id} className={SEV[i.severity]}>● {i.message}</li>)}</ul>
-    ) : <p>✓ Aucun problème détecté.</p>
+    if (!list.length) return <p className="text-stone-700">Aucun problème détecté.</p>
+    return (
+      <ul className="space-y-1.5">
+        {list.map((i) => (
+          <li key={i.id} className="flex gap-2.5"><span aria-hidden="true" className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${DOT[i.severity]}`} />{i.message}</li>
+        ))}
+      </ul>
+    )
   }
-  if (s.status === 'skipped') return <p>{r.message}</p>
+  if (s.status === 'skipped') return <p className="text-stone-700">{r.message}</p>
   return (
-    <div className="space-y-1">
-      <p><b>Problèmes corrigés par le rédacteur :</b></p>
-      <ul className="list-disc pl-5">{r.fixed.map((m: string) => <li key={m}>{m}</li>)}</ul>
-      <p>Après revérification : <b>{r.issues.length}</b> point(s) restant(s).</p>
+    <div className="space-y-2">
+      <ul className="space-y-1.5">
+        {r.fixed.map((m: string) => <li key={m} className="flex gap-2.5"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-stone-500" />{m}</li>)}
+      </ul>
+      <p className="text-stone-600">Après revérification : <span className="font-mono">{r.issues.length}</span> point(s) restant(s).</p>
     </div>
   )
 }
@@ -84,44 +126,48 @@ interface Props {
 
 export default function AgentPipeline({ steps, selected, onSelect }: Props) {
   const sel = selected ?? 'analyst'
+  const idx = AGENTS.findIndex((a) => a.id === sel)
+  const agent = AGENTS[idx]
+  const passed = (s: StepState) => s.status === 'done' || s.status === 'skipped'
   return (
     <div>
-      <ol className="flex flex-wrap items-stretch gap-y-2" aria-label="Agents, dans l'ordre d'exécution">
+      <ol className="grid grid-cols-5" aria-label="Étapes, dans l'ordre d'exécution">
         {AGENTS.map((a, i) => {
           const s = steps[a.id]
-          const tone =
-            s.status === 'done' ? 'border-green-500 bg-green-50 text-green-900'
-            : s.status === 'start' ? 'border-violet-500 bg-violet-50 text-violet-900 ring-2 ring-violet-300'
-            : s.status === 'error' ? 'border-red-400 bg-red-50 text-red-800'
-            : s.status === 'skipped' ? 'border-slate-300 bg-slate-100 text-slate-500'
-            : 'border-slate-200 bg-white text-slate-400'
-          const mark = { done: '✓', start: '⏳', error: '⚠', skipped: '–', wait: '○' }[s.status]
           return (
-            <li key={a.id} className="flex items-center">
+            <li key={a.id} className="relative flex justify-center">
+              {i > 0 && <span aria-hidden="true" className={`absolute left-0 right-1/2 top-[19px] h-px ${passed(steps[AGENTS[i - 1].id]) ? 'bg-stone-900' : 'bg-stone-200'}`} />}
+              {i < AGENTS.length - 1 && <span aria-hidden="true" className={`absolute left-1/2 right-0 top-[19px] h-px ${passed(s) ? 'bg-stone-900' : 'bg-stone-200'}`} />}
               <button
                 onClick={() => onSelect(a.id)}
-                aria-expanded={sel === a.id}
-                aria-label={`${a.label} : ${{ done: 'terminé', start: 'en cours', error: 'erreur', skipped: 'ignoré', wait: 'en attente' }[s.status]}. Afficher le résultat`}
-                className={`flex w-32 flex-col items-center rounded-xl border-2 px-2 py-2 text-center transition ${tone} ${sel === a.id ? 'shadow-md outline outline-2 outline-offset-2 outline-slate-900' : ''}`}
+                aria-pressed={sel === a.id}
+                aria-label={`${a.label} : ${STATUS_TEXT[s.status]}. Afficher le détail`}
+                className="relative z-10 flex flex-col items-center gap-1.5 rounded-lg px-1 pb-2 pt-1"
               >
-                <span className={`text-2xl ${s.status === 'start' ? 'animate-bounce' : ''}`} aria-hidden="true">{a.icon}</span>
-                <span className="text-sm font-bold">{a.label}</span>
-                <span className="text-xs">{mark} {s.trace ? `${s.trace.duration_ms} ms` : s.status === 'start' ? 'en cours' : s.status === 'skipped' ? 'ignoré' : 'en attente'}</span>
+                <Node status={s.status} n={i + 1} />
+                <span className={`text-[13px] ${sel === a.id ? 'font-semibold text-stone-900' : 'text-stone-600'}`}>{a.task}</span>
+                <span className="font-mono text-[11px] text-stone-400">{s.trace ? `${(s.trace.duration_ms / 1000).toFixed(1)} s` : STATUS_TEXT[s.status]}</span>
+                {sel === a.id && <span aria-hidden="true" className="absolute -bottom-px left-1/4 right-1/4 h-0.5 rounded-full" style={{ background: BRASS }} />}
               </button>
-              {i < AGENTS.length - 1 && (
-                <span aria-hidden="true" className={`mx-1 text-xl ${s.status === 'done' || s.status === 'skipped' ? 'text-green-600' : 'text-slate-300'}`}>→</span>
-              )}
             </li>
           )
         })}
       </ol>
-      <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm" role="region" aria-live="polite" aria-label={`Résultat de l'agent ${AGENTS.find((a) => a.id === sel)?.label}`}>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-          {AGENTS.find((a) => a.id === sel)?.icon} {AGENTS.find((a) => a.id === sel)?.label} — {AGENTS.find((a) => a.id === sel)?.role}
-        </p>
-        {steps[sel].trace && <p className="mb-2 text-xs text-slate-500">Action : {steps[sel].trace!.action}</p>}
+
+      <div className="mt-5 rounded-xl border border-stone-200 bg-[#faf9f6] p-5 text-sm" role="region" aria-live="polite" aria-label={`Détail : ${agent.label}`}>
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.14em] text-stone-500">Étape {idx + 1} · {agent.label}</p>
+            <p className="mt-0.5 text-lg text-stone-900" style={SERIF}>{agent.role}</p>
+          </div>
+          {steps[sel].status === 'done' && <AiTag />}
+        </div>
+        {steps[sel].trace && (
+          <p className="mb-3 text-xs text-stone-500">
+            {steps[sel].trace!.action} · <span className="font-mono">{steps[sel].trace!.duration_ms} ms</span>
+          </p>
+        )}
         <Detail id={sel} s={steps[sel]} />
-        <p className="mt-2 text-[11px] text-violet-700">Généré par IA</p>
       </div>
     </div>
   )

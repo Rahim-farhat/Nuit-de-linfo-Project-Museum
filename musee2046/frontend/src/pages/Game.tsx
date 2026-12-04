@@ -9,6 +9,10 @@ import ZFeed from '../components/feeds/ZFeed'
 import HoloFeed from '../components/feeds/HoloFeed'
 import MindShare from '../components/feeds/MindShare'
 import type { FeedProps } from '../components/feeds/common'
+import GameHud from '../components/game/GameHud'
+import GuessDialog from '../components/game/GuessDialog'
+import { potentialPoints } from '../components/game/theme'
+import Tutorial, { hasSeenTutorial } from '../components/game/Tutorial'
 import { getChoices, getEras, getEvents, getSortedPosts, shuffle } from '../services/content'
 import { saveBestScore, unlock } from '../lib/storage'
 import type { Era, GameEvent } from '../types'
@@ -43,6 +47,7 @@ function Run({ eras, onRestart }: { eras: Era[]; onRestart: () => void }) {
   const [gain, setGain] = useState(0)
   const [message, setMessage] = useState('')
   const [best, setBest] = useState(0)
+  const [tutorial, setTutorial] = useState(() => !hasSeenTutorial())
 
   const event = events[round]
   const era = erasById.get(event.eraId)!
@@ -118,12 +123,8 @@ function Run({ eras, onRestart }: { eras: Era[]; onRestart: () => void }) {
 
   return (
     <div>
-      <div className="sticky top-0 z-30 flex h-12 items-center justify-between gap-2 bg-black/90 px-3 text-sm text-white backdrop-blur">
-        <span className="truncate font-bold">{era.appName}</span>
-        <span>Score <b>{score}</b></span>
-        <span aria-label={`${lives} vies restantes`}>{'❤️'.repeat(lives)}{'🖤'.repeat(3 - lives)}</span>
-        <span>Manche {round + 1}/{events.length}</span>
-      </div>
+      <GameHud era={era} year={event.year} score={score} lives={lives} round={round} total={events.length} seen={seen} onHelp={() => setTutorial(true)} />
+      {tutorial && <Tutorial onClose={() => setTutorial(false)} />}
 
       <div role="status" aria-live="polite" className="sr-only">{message}</div>
 
@@ -132,40 +133,26 @@ function Run({ eras, onRestart }: { eras: Era[]; onRestart: () => void }) {
       {phase === 'play' && (
         <button
           onClick={() => setGuessOpen(true)}
-          className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full bg-amber-400 px-8 py-4 text-lg font-black text-black shadow-2xl ring-4 ring-black/30 hover:bg-amber-300"
+          className="fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full bg-amber-400 py-3 pl-7 pr-3 text-lg font-black text-black shadow-2xl ring-4 ring-black/30 transition hover:bg-amber-300"
         >
           J'ai deviné !
+          <span className="rounded-full bg-black/85 px-2.5 py-1 font-mono text-xs font-semibold text-amber-300">+{potentialPoints(seen)}</span>
         </button>
       )}
 
       {guessOpen && (
-        <Modal label="Quel événement ?" onClose={() => setGuessOpen(false)} className="bg-white text-black">
-          <h2 className="mb-1 text-xl font-black">Quel événement ?</h2>
-          <p className="mb-3 text-sm text-gray-600">
-            L'année t'est donnée dans les dates des posts. Tu as vu {seen} post{seen > 1 ? 's' : ''}.
-            Choisis la bonne réponse — Échap pour revenir au fil.
-          </p>
-          <div className="flex flex-col gap-2">
-            {choices.map((c) => {
-              const out = eliminated.includes(c)
-              return (
-                <button
-                  key={c}
-                  disabled={out}
-                  onClick={() => guess(c)}
-                  className="rounded-xl border-2 border-black px-4 py-3 text-left font-semibold hover:bg-amber-100 disabled:border-gray-300 disabled:text-gray-300 disabled:line-through"
-                >
-                  {c}
-                </button>
-              )
-            })}
-          </div>
-          {eliminated.length > 0 && lives > 0 && (
-            <p className="mt-2 text-sm text-red-600">
-              Raté ! Il te reste {lives} vie{lives > 1 ? 's' : ''}.
-            </p>
-          )}
-        </Modal>
+        <GuessDialog
+          eraId={event.eraId}
+          eraLabel={`${event.year} · ${era.appName}`}
+          round={round}
+          total={events.length}
+          choices={choices}
+          eliminated={eliminated}
+          lives={lives}
+          seen={seen}
+          onGuess={guess}
+          onClose={() => setGuessOpen(false)}
+        />
       )}
 
       {phase === 'result' && (
