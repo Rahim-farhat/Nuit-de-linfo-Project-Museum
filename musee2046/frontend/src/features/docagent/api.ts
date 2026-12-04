@@ -1,7 +1,7 @@
 import type { ChatResponse, GenerateResponse, Summary, Trace } from '../../types/docagent'
 import type { GameEvent } from '../../types'
 
-export const BASE = (import.meta.env.VITE_DOCAGENT_URL as string | undefined) ?? 'http://localhost:8000'
+export const BASE = ((import.meta.env.VITE_DOCAGENT_URL as string | undefined) ?? 'http://localhost:8000').replace(/\/+$/, '')
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response

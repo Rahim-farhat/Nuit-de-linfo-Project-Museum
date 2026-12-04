@@ -316,7 +316,7 @@ Côté front, `VITE_DOCAGENT_URL` indique l'adresse de l'API (défaut `http://lo
 La clé Groq reste **uniquement côté serveur** (variable d'environnement de l'hébergeur, jamais dans le front ni dans git).
 
 1. **API sur Render** : *New → Blueprint* sur ce dépôt (utilise `render.yaml`), ou *Web Service* avec racine `musee2046/docagent`. Renseigner `GROQ_API_KEY` dans le tableau de bord. Vérifier `https://<service>.onrender.com/health`.
-2. **Front sur Vercel** : importer le dépôt, racine `musee2046` (le `vercel.json` fournit la commande de build et la redirection des routes). Ajouter `VITE_DOCAGENT_URL` = l'URL Render.
+2. **Front sur Vercel** : importer le dépôt avec la racine `musee2046/frontend` (le `frontend/vercel.json` redirige les routes vers `index.html`). Ajouter `VITE_DOCAGENT_URL` = l'URL Render.
 3. Retourner sur Render et renseigner `CORS_ORIGINS` = l'URL Vercel, puis redéployer l'API.
 
 Limites du plan gratuit : l'API se met en veille après environ 15 min (réveil de 30 à 60 s, ouvrir `/health` avant une démo) et son disque est effacé à chaque redémarrage, donc les souvenirs publiés ne persistent pas. Le jeu fonctionne sans l'API.
